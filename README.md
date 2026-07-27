@@ -1,70 +1,90 @@
-# Getting Started with Create React App
+# ⚽ Premier League Analytics Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack soccer analytics web app built as a personal project to practice React, Python, and data science concepts.
 
-## Available Scripts
+Built by **Wannida P.**
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## What It Does
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Live Standings** — real-time Premier League table with team crests, updated from the football-data.org API
+- **Team Pages** — click any team to see their upcoming fixtures, recent results, and team info.
+- **Match Prediction** — uses Poisson Distribution to predict win/draw/loss probability for upcoming fixtures based on each team's attacking strength, defensive strength, and home advantage
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Frontend**
+- React
+- CSS (Flexbox, CSS Variables, Google Fonts)
+- Recharts (data visualization)
+- React Router
 
-### `npm run build`
+**Backend**
+- Python
+- FastAPI
+- Pandas
+- SciPy (Poisson Distribution)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**Data**
+- football-data.org API
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## How the Prediction Works
 
-### `npm run eject`
+The match prediction is based on **Poisson Distribution**, a real statistical method used in sports analytics.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Calculate each team's **attacking strength** and **defensive strength** relative to the league average
+2. Use those to calculate **goal expectancy** for each team in a specific matchup
+3. Run Poisson Distribution across all possible scorelines (0-0 to 10-10)
+4. Add up the probabilities → home win %, draw %, away win %
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## How to Run Locally
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Frontend**
+```bash
+cd soccer-dashboard
+npm install
+npm start
+```
 
-## Learn More
+**Backend**
+```bash
+cd backend
+pip install fastapi uvicorn requests pandas scipy
+FOOTBALL_DATA_API_KEY=your_key uvicorn main:app --reload --port 8000
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+You'll need a free API key from [football-data.org](https://www.football-data.org/client/register)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Create a `.env` file in the root:
+```
+REACT_APP_FOOTBALL_API_KEY=your_key_here
+```
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## What I Learned
 
-### Analyzing the Bundle Size
+- Connecting a React frontend to a REST API and handling async data fetching
+- Managing CORS between a React app and a Python backend
+- Using Pandas to process and analyze match data
+- Implementing Poisson Distribution for sports prediction
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## Future Plans
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Add player stats and top scorers page
+- Improve prediction model with more features (injuries, head-to-head, xG)
+- Support more leagues (La Liga, Champions League)
+- Add data visualizations with charts
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+*This is a learning project — always a work in progress!*
