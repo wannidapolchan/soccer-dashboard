@@ -1,0 +1,117 @@
+.team-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.back-btn {
+  background: none;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.back-btn:hover {
+  background-color: var(--primary);
+  color: white;
+  border-color: transparent;
+}
+
+.team-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.team-header img {
+  width: 60px;
+}
+
+.team-header h1 {
+  text-align: left;
+  margin: 0;
+}
+
+.section-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--primary);
+  border-bottom: 2px solid var(--secondary);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-card .value {
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.stat-card .label {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.match-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.match-card {
+  background: var(--bg);
+  border: 1px solid rgba(0,0,0,0.08);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.match-card .teams {
+  font-weight: 500;
+  color: #333;
+}
+
+.match-card .date {
+  color: #999;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.match-card .score {
+  font-family: 'Oswald', sans-serif;
+  font-size: 20px;
+  color: var(--primary);
+}
